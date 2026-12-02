@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2](https://github.com/hshn/screenshot-review/compare/v0.2.1...v0.2.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* compare against the nearest ancestor's baselines before latest ([#23](https://github.com/hshn/screenshot-review/issues/23)) ([407c6b1](https://github.com/hshn/screenshot-review/commit/407c6b11ea816f3671331bd7810493e644350695))
+* wait for the branch point's baselines while they are being captured ([#25](https://github.com/hshn/screenshot-review/issues/25)) ([e134e36](https://github.com/hshn/screenshot-review/commit/e134e36948baaec8844da15f1f480f91bfc8bcec))
+
 ## [0.2.1](https://github.com/hshn/screenshot-review/compare/v0.2.0...v0.2.1) (2026-10-19)
 
 
