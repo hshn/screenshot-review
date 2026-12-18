@@ -8,7 +8,7 @@ const html = `
     p { margin: 0; font-size: 14px; color: #59636e; }
   </style>
   <div class="card">
-    <h1>screenshot-review</h1>
+    <h1>screenshot-review (temporary change)</h1>
     <p>Review screenshot changes on a pull request.</p>
   </div>
 `;
