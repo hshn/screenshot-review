@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/hshn/screenshot-review/compare/v0.2.2...v0.3.0) (2026-12-18)
+
+
+### Features
+
+* tell a screenshot change apart from a broken run ([#27](https://github.com/hshn/screenshot-review/issues/27)) ([0e4bd56](https://github.com/hshn/screenshot-review/commit/0e4bd5620d0ecb29b946fe4a5862e13a386e59b6))
+
 ## [0.2.2](https://github.com/hshn/screenshot-review/compare/v0.2.1...v0.2.2) (2026-12-02)
 
 
