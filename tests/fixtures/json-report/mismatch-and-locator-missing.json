@@ -1,0 +1,67 @@
+{
+  "suites": [
+    {
+      "title": "d.spec.mjs",
+      "specs": [
+        {
+          "title": "both",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "errors": [
+                    {
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\n  152708 pixels (ratio 1.00 of all image pixels) are different.\n\n  Snapshot: mm.png\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveScreenshot(mm.png)\" with timeout 2000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 152708 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 100ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - captured a stable screenshot\u001b[22m\n\u001b[2m  - 152708 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\n\n  3 | test('both', async ({ page }) => {\n  4 |   await page.setContent(html({ target: base, color: base ? 'white' : 'red' }));\n> 5 |   await expect.soft(page).toHaveScreenshot('mm.png', { timeout: 2000 });\n    |                           ^\n  6 |   await expect.soft(page.locator('#target')).toHaveScreenshot('gone.png', { timeout: 2000 });\n  7 | });\n  8 |\n    at /work/cases/d/d.spec.mjs:5:27"
+                    },
+                    {
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#target')\nTimeout: 2000ms\n  Timeout 2000ms exceeded.\n\n  Snapshot: gone.png\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveScreenshot(gone.png)\" locator('#target') with timeout 2000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - waiting for locator('#target')\u001b[22m\n\u001b[2m  - Timeout 2000ms exceeded.\u001b[22m\n\n\n  4 |   await page.setContent(html({ target: base, color: base ? 'white' : 'red' }));\n  5 |   await expect.soft(page).toHaveScreenshot('mm.png', { timeout: 2000 });\n> 6 |   await expect.soft(page.locator('#target')).toHaveScreenshot('gone.png', { timeout: 2000 });\n    |                                              ^\n  7 | });\n  8 |\n    at /work/cases/d/d.spec.mjs:6:46"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "mm-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/baselines/d/mm.png"
+                    },
+                    {
+                      "name": "mm-actual.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/d/d-both/mm-actual.png"
+                    },
+                    {
+                      "name": "mm-diff.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/d/d-both/mm-diff.png"
+                    },
+                    {
+                      "name": "gone-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/baselines/d/gone.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/d/d-both/error-context.md"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

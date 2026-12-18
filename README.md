@@ -13,8 +13,10 @@ the working tree, so pull requests never serialize behind each other's baseline 
   its runner meanwhile. When the generation is gone, or the wait runs out, it takes the
   generation of the branch point's nearest ancestor that has one, then falls back to the
   latest one, and says which it used.
-- A failed comparison pushes the screenshots to a side branch and writes them into the job
-  summary, then writes a failing commit status.
+- When every failure is a screenshot change, the job stays green: it pushes the
+  screenshots to a side branch, writes them into the job summary, then writes a failing
+  commit status. Any other failure — an ordinary assertion, a timeout, a crash — fails the
+  job and writes an error status that does not ask for the label.
 - A human looks at them and adds a label. That flips the status to success. The status is
   per commit, so a new push silently drops the approval.
 
@@ -48,7 +50,7 @@ reusable workflow cannot grant itself more than its caller's job already has.
 ## Wiring them together
 
 This is how the pieces above compose into one screenshot job. It pulls the baseline,
-runs the comparison, and reports either a diff or a status depending on the outcome:
+runs the comparison, and reports a diff and a status depending on the result:
 
 <!-- x-release-please-start-version -->
 ```yaml
@@ -76,9 +78,10 @@ jobs:
         uses: hshn/screenshot-review/run@v0.2.2
         with:
           command: npx playwright test
+          report: test-results/screenshot-review.json
 
       - name: Report diffs
-        if: failure() && steps.screenshot.outcome == 'failure'
+        if: steps.screenshot.outputs.result == 'diff'
         uses: hshn/screenshot-review/diff-report@v0.2.2
         with:
           pr-number: ${{ github.event.pull_request.number }}
@@ -89,11 +92,24 @@ jobs:
         uses: hshn/screenshot-review/review-status@v0.2.2
         with:
           sha: ${{ github.event.pull_request.head.sha }}
-          state: ${{ steps.screenshot.outcome == 'success' && 'success' || 'failure' }}
+          state: ${{ steps.screenshot.outputs.result == 'pass' && 'success' || steps.screenshot.outputs.result == 'diff' && 'failure' || 'error' }}
           note: ${{ steps.baseline.outputs.note }}
           github-token: ${{ github.token }}
 ```
 <!-- x-release-please-end -->
+
+`run` sets `result` to `pass`, `diff` (every failure is a screenshot mismatch or a
+screenshot with no baseline) or `error` (anything else), and succeeds on `diff`. So the
+status is `success` only on `pass`: a screenshot change still needs the label, and an
+`error` run writes an `error` status. The job's own check — named after the job — fails
+only when something is broken, so it can be made a required check. Make it one: the
+label writes `success` over any status, and the required check is what keeps it from
+passing an `error` run.
+
+`report:` and the `if:` / `state:` lines above go together. `report:` is what makes `run`
+succeed on a screenshot change; with the `steps.screenshot.outcome` wiring of earlier
+releases, that change would write a success status nobody reviewed. Without `report:`,
+`run` fails on any failure as before and leaves `result` empty.
 
 `run` needs the repository's dependencies installed before it starts. It picks its image
 from the `@playwright/test` version installed on the host, and the command it runs in
@@ -107,15 +123,34 @@ tighter alternative to widening the whole job's permissions for one conditional 
 
 ## Playwright config
 
-One setting this workflow requires: `baseline-pull` writes the generation it fetched to
-`snapshotPathTemplate`, so the suite has to read its baselines from the same place.
+Two settings this workflow requires. `baseline-pull` writes the generation it fetched to
+`snapshotPathTemplate`, so the suite has to read its baselines from the same place. And
+`run` reads Playwright's JSON report to tell a screenshot change from any other failure,
+so the config adds the JSON reporter, writing to the path given to `run` as `report:`.
 
 ```ts
 export default defineConfig({
   // Baselines are not shared through the working tree; baseline-pull writes them here.
   snapshotPathTemplate: '.screenshot-baselines/{arg}{ext}',
+  reporter: [['list'], ['json', { outputFile: 'test-results/screenshot-review.json' }]],
 });
 ```
+
+The report says which assertion failed only in each error's message, so `run` calls a
+run `diff` only when it recognizes every failure as a screenshot change, and `error`
+otherwise:
+
+- Only `toHaveScreenshot` failures and screenshots with no `.png` baseline count. A test
+  that fails one of those and anything else in the same run is `error`.
+- A screenshot that times out — its element never appears, or the page never holds still
+  long enough to capture — is `error`, though Playwright reports it as a failed
+  `toHaveScreenshot` too.
+- `toMatchSnapshot` failures are `error`, even on images. Compare screenshots with
+  `toHaveScreenshot`.
+- A missing or unreadable report is `error`, and `run` says so on stderr, naming the path
+  and the reporter to add.
+- A run stopped early by `maxFailures` or `-x` is always `error`, even when the limit is
+  reached on the last test, because the tests it did not run are unverified.
 
 `updateSnapshots` can stay at Playwright's default. A screenshot with no baseline then
 fails and Playwright writes its actual image into that directory, but `baseline-pull`
@@ -177,6 +212,11 @@ A release changes nothing for a caller until the caller moves its own `uses:` re
 both the actions in its screenshot job and `approval.yml` in its approval workflow.
 Bumping one and not the other leaves the old behavior in place without a word, so move
 them together. Each release's changes are in `CHANGELOG.md` and on the GitHub release.
+
+To have the job stay green on a screenshot change, add `run`'s `report:` input together
+with the `if:` and `state:` lines of the [wiring example](#wiring-them-together) and the
+JSON reporter in the [Playwright config](#playwright-config); see the wiring example for
+why `report:` alone is not safe.
 
 ## Command line
 

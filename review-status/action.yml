@@ -62,6 +62,8 @@ runs:
         if [ -z "$description" ]; then
           if [ "$STATE" = "success" ]; then
             description="No visual differences"
+          elif [ "$STATE" = "error" ]; then
+            description="Screenshot tests failed for a reason other than a screenshot change. See the run"
           else
             description="Visual differences found. Review them and add the ${APPROVAL_LABEL} label"
           fi

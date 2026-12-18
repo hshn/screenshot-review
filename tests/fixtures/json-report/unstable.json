@@ -1,0 +1,64 @@
+{
+  "suites": [
+    {
+      "title": "c.spec.mjs",
+      "specs": [
+        {
+          "title": "anim",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "errors": [
+                    {
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nTimeout: 2000ms\n  Failed to take two consecutive stable screenshots.\n\n  Snapshot: anim.png\n\nCall log:\n\u001b[2m  - Expect \"toHaveScreenshot(anim.png)\" with timeout 2000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 1559 pixels (ratio 0.02 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 100ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 1421 pixels (ratio 0.01 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 250ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 1504 pixels (ratio 0.01 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 500ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 1253 pixels (ratio 0.01 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 1000ms before taking screenshot\u001b[22m\n\u001b[2m  - Timeout 2000ms exceeded.\u001b[22m\n\n\n   6 |     await page.evaluate(() => setInterval(() => { document.querySelector('h1').textContent = String(Math.random()); }, 10));\n   7 |   }\n>  8 |   await expect(page).toHaveScreenshot('anim.png', { timeout: 2000 });\n     |                      ^\n   9 | });\n  10 |\n    at /work/cases/c1/c.spec.mjs:8:22"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "anim-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/baselines/c1/anim.png"
+                    },
+                    {
+                      "name": "anim-previous.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/c1/c-anim/anim-previous.png"
+                    },
+                    {
+                      "name": "anim-actual.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/c1/c-anim/anim-actual.png"
+                    },
+                    {
+                      "name": "anim-diff.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/c1/c-anim/anim-diff.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/c1/c-anim/error-context.md"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
