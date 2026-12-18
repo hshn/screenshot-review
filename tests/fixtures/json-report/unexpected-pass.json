@@ -1,0 +1,33 @@
+{
+  "suites": [
+    {
+      "title": "a.spec.ts",
+      "specs": [
+        {
+          "title": "expected to fail but passes",
+          "tests": [
+            {
+              "expectedStatus": "failed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "errors": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

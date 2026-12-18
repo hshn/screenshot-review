@@ -1,0 +1,40 @@
+{
+  "suites": [
+    {
+      "title": "a.spec.ts",
+      "specs": [
+        {
+          "title": "t",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "timedOut",
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 1000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "message": "Error: page.waitForSelector: Test timeout of 1000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#never') to be visible\u001b[22m\n\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | const c = () => `<body style=\"background:${process.env.V==='b'?'red':'white'}\"><h1>hello</h1></body>`;\n> 3 | test('t', async ({page}) => { test.setTimeout(1000); await page.setContent(c()); await page.waitForSelector('#never'); });\n    |                                                                                             ^\n  4 |\n    at /work/a.spec.ts:3:93"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

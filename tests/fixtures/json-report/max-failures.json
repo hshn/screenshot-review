@@ -1,0 +1,61 @@
+{
+  "suites": [
+    {
+      "title": "a.spec.ts",
+      "specs": [
+        {
+          "title": "1 shot",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "errors": [
+                    {
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\n  152733 pixels (ratio 1.00 of all image pixels) are different.\n\n  Snapshot: p.png\n\nCall log:\n\u001b[2m  - Expect \"toHaveScreenshot(p.png)\" with timeout 5000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 152733 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 100ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - captured a stable screenshot\u001b[22m\n\u001b[2m  - 152733 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | const c = () => `<body style=\"background:red\"><h1>hello</h1></body>`;\n> 3 | test('1 shot', async ({page}) => { await page.setContent(c()); await expect(page).toHaveScreenshot('p.png'); });\n    |                                                                                   ^\n  4 | test('2 broken', async () => { expect(1).toBe(2); });\n  5 | test('3 fine', async () => { expect(1).toBe(1); });\n  6 |\n    at /work/a.spec.ts:3:83"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "2 broken",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "skipped",
+              "results": []
+            }
+          ]
+        },
+        {
+          "title": "3 fine",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "skipped",
+              "results": []
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [
+    {
+      "message": "Testing stopped early after 1 maximum allowed failures."
+    }
+  ],
+  "stats": {
+    "expected": 0,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

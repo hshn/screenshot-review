@@ -1,0 +1,53 @@
+{
+  "suites": [
+    {
+      "title": "a.spec.ts",
+      "specs": [
+        {
+          "title": "ok",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "errors": [
+                    {
+                      "message": "Error: A snapshot doesn't exist at /work/base/p.png, writing actual.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | const c = () => `<body style=\"background:${process.env.V==='b'?'red':'white'}\"><h1>hello</h1></body>`;\n> 3 | test('ok', async ({page}) => { await page.setContent(c()); await expect(page).toHaveScreenshot('p.png'); });\n    |                                                            ^\n  4 | test('plain', async () => { expect(1).toBe(1); });\n  5 |\n    at /work/a.spec.ts:3:60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "plain",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "expected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "passed",
+                  "errors": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

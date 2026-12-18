@@ -1,0 +1,37 @@
+{
+  "suites": [
+    {
+      "title": "a.spec.ts",
+      "specs": [
+        {
+          "title": "txt",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "errors": [
+                    {
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mstring\u001b[39m\u001b[2m).\u001b[22mtoMatchSnapshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\n  \u001b[2m@@ -1,1 +1,1 @@\u001b[22m\n  \u001b[32m-one\u001b[39m\n  \u001b[31m+two\u001b[39m\n\n\n  Snapshot: x.txt\n\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | test('png', async () => { const b = process.env.V==='b' ? require_png2() : require_png1(); expect(b).toMatchSnapshot('x.png'); });\n> 3 | test('txt', async () => { expect(process.env.V==='b'?'two':'one').toMatchSnapshot('x.txt'); });\n    |                                                                   ^\n  4 | function require_png1(){ return Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64'); }\n  5 | function require_png2(){ return Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==','base64'); }\n  6 |\n    at /work/a.spec.ts:3:67"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
