@@ -20,6 +20,19 @@ const mismatchWithResult = patch => {
   return JSON.stringify(report);
 };
 
+const parsed = name => JSON.parse(fixture(name));
+const failingSpec = name => parsed(name).suites[0].specs.find(spec => spec.tests[0].status === 'unexpected');
+const failedResult = name => failingSpec(name).tests[0].results[0];
+
+// A report whose single unexpected test is retried, each attempt failing with the
+// first result of the named fixture.
+const retriedWith = (...names) => {
+  const report = parsed('retries');
+  const test = report.suites[0].specs.find(spec => spec.title === 'ok').tests[0];
+  test.results = names.map((name, retry) => ({ ...failedResult(name), retry }));
+  return JSON.stringify(report);
+};
+
 describe('classify', () => {
   it('is pass when the command exits 0', () => {
     assert.equal(classify(0, fixture('pass')), 'pass');
@@ -43,6 +56,40 @@ describe('classify', () => {
 
   it('is error when a test fails a screenshot and an ordinary assertion', () => {
     assert.equal(classify(1, fixture('mixed')), 'error');
+  });
+
+  it('is error when one test fails a screenshot and another fails anything else', () => {
+    for (const other of ['to-have-text', 'timeout']) {
+      for (const order of [
+        ['mismatch', other],
+        [other, 'mismatch'],
+      ]) {
+        const report = parsed('mismatch');
+        report.suites[0].specs = order.map(failingSpec);
+
+        assert.equal(classify(1, JSON.stringify(report)), 'error', order.join(' then '));
+      }
+    }
+  });
+
+  it('is error when retries of one test fail differently', () => {
+    assert.equal(classify(1, retriedWith('mismatch', 'to-have-text')), 'error');
+    assert.equal(classify(1, retriedWith('to-have-text', 'mismatch')), 'error');
+  });
+
+  it('is error when a test inside a describe fails anything other than a screenshot', () => {
+    const report = parsed('mismatch');
+    report.suites[0].suites = [{ title: 'group', specs: [failingSpec('to-have-text')], suites: [] }];
+
+    assert.equal(classify(1, JSON.stringify(report)), 'error');
+  });
+
+  it('is error for a missing snapshot that is not a png', () => {
+    const report = parsed('no-baseline');
+    const error = report.suites[0].specs.find(spec => spec.title === 'ok').tests[0].results[0].errors[0];
+    error.message = error.message.replace('/work/base/p.png', '/work/base/p.txt');
+
+    assert.equal(classify(1, JSON.stringify(report)), 'error');
   });
 
   it('is error when a test expected to fail passes', () => {
