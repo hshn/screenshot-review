@@ -74,9 +74,10 @@ jobs:
         uses: ./run
         with:
           command: npx playwright test
+          report: test-results/screenshot-review.json
 
       - name: Report diffs
-        if: failure() && steps.screenshot.outcome == 'failure'
+        if: steps.screenshot.outputs.result == 'diff'
         uses: ./diff-report
         with:
           pr-number: ${{ github.event.pull_request.number }}
@@ -87,6 +88,6 @@ jobs:
         uses: ./review-status
         with:
           sha: ${{ github.event.pull_request.head.sha }}
-          state: ${{ steps.screenshot.outcome == 'success' && 'success' || 'failure' }}
+          state: ${{ steps.screenshot.outputs.result == 'pass' && 'success' || steps.screenshot.outputs.result == 'diff' && 'failure' || 'error' }}
           note: ${{ steps.baseline.outputs.note }}
           github-token: ${{ github.token }}
