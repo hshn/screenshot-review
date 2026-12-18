@@ -14,26 +14,26 @@ const ANSI = /\x1b\[[0-9;]*m/g;
 
 const COMPARISON_FAILED = /^Error: expect\((page|locator)\)\.toHaveScreenshot\(expected\) failed$/;
 const NO_BASELINE = /^Error: A snapshot doesn't exist at .+\.png, writing actual\.$/;
+// Anchored at the line start: the call log repeats every attempt's outcome as "  - <outcome>",
+// including those of a screenshot that never held still, and must not count as one.
 const COMPARISON_OUTCOMES = [
   /^\s*\d+ pixels \(ratio [\d.]+ of all image pixels\) are different\.$/,
   /^\s*Expected an image \d+px by \d+px, received \d+px by \d+px\.\s*$/,
 ];
 const TIMEOUT = /Timeout \d+ms exceeded|Test timeout/;
 
-// The call log after the header repeats every attempt's outcome, including those of a
-// screenshot that then timed out, so the outcome is read from the header alone.
 const isScreenshotChange = error => {
   const message = String(error?.message ?? '').replace(ANSI, '');
   if (TIMEOUT.test(message)) {
     return false;
   }
-  const [firstLine, ...header] = message.split('\nCall log:')[0].split('\n');
+  const [firstLine, ...rest] = message.split('\n');
   if (NO_BASELINE.test(firstLine)) {
     return true;
   }
   return (
     COMPARISON_FAILED.test(firstLine) &&
-    header.some(line => COMPARISON_OUTCOMES.some(pattern => pattern.test(line)))
+    rest.some(line => COMPARISON_OUTCOMES.some(pattern => pattern.test(line)))
   );
 };
 

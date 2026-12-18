@@ -70,6 +70,21 @@ describe('classify', () => {
     });
   }
 
+  // The same reports with every "Timeout Nms exceeded" line removed, as a later Playwright
+  // might word it: what is left still states no comparison outcome in its header.
+  for (const name of ['locator-missing', 'unstable']) {
+    it(`is error for ${name} even when the timeout is not worded as today`, () => {
+      const report = parsed(name);
+      const error = report.suites[0].specs[0].tests[0].results[0].errors[0];
+      error.message = error.message
+        .split('\n')
+        .filter(line => !/Timeout \d+ms exceeded/.test(line))
+        .join('\n');
+
+      assert.equal(classify(1, JSON.stringify(report)), 'error');
+    });
+  }
+
   it('is error when a test has a real screenshot change and a screenshot that timed out', () => {
     assert.equal(classify(1, fixture('mismatch-and-locator-missing')), 'error');
   });
