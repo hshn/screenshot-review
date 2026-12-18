@@ -58,6 +58,34 @@ describe('classify', () => {
     assert.equal(classify(1, fixture('mixed')), 'error');
   });
 
+  // These fail with the same first line as a real comparison failure.
+  for (const [name, what] of [
+    ['locator-missing', 'the element never appears'],
+    ['locator-missing-no-baseline', 'the element never appears and there is no baseline'],
+    ['unstable', 'the page never holds still'],
+    ['unstable-no-baseline', 'the page never holds still and there is no baseline'],
+  ]) {
+    it(`is error when a screenshot times out because ${what}`, () => {
+      assert.equal(classify(1, fixture(name)), 'error');
+    });
+  }
+
+  it('is error when a test has a real screenshot change and a screenshot that timed out', () => {
+    assert.equal(classify(1, fixture('mismatch-and-locator-missing')), 'error');
+  });
+
+  it('is error when a screenshot failure leaves no actual image', () => {
+    assert.equal(classify(1, mismatchWithResult({ attachments: [] })), 'error');
+  });
+
+  it('is error when a screenshot difference is reported together with a timeout', () => {
+    const report = parsed('mismatch');
+    const error = report.suites[0].specs.find(spec => spec.title === 'ok').tests[0].results[0].errors[0];
+    error.message = error.message.replace('\n\n  Snapshot: p.png', '\n  Timeout 5000ms exceeded.\n\n  Snapshot: p.png');
+
+    assert.equal(classify(1, JSON.stringify(report)), 'error');
+  });
+
   it('is error when one test fails a screenshot and another fails anything else', () => {
     for (const other of ['to-have-text', 'timeout']) {
       for (const order of [

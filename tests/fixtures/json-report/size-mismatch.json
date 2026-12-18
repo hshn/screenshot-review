@@ -17,6 +17,28 @@
                     {
                       "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\n  Expected an image 480px by 320px, received 300px by 200px. \n\n  Snapshot: p.png\n\nCall log:\n\u001b[2m  - Expect \"toHaveScreenshot(p.png)\" with timeout 5000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - Expected an image 480px by 320px, received 300px by 200px.\u001b[22m\n\u001b[2m  - waiting 100ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - captured a stable screenshot\u001b[22m\n\u001b[2m  - Expected an image 480px by 320px, received 300px by 200px.\u001b[22m\n\n\n  1 | import { test, expect } from '@playwright/test';\n> 2 | test('ok', async ({page}) => { if (process.env.V==='b') await page.setViewportSize({width:300,height:200}); await page.setContent('<body><h1>hello</h1></body>'); await expect(page).toHaveScreenshot('p.png'); });\n    |                                                                                                                                                                                      ^\n  3 |\n    at /work/a.spec.ts:2:182"
                     }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "p-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/base/p.png"
+                    },
+                    {
+                      "name": "p-actual.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-ok/p-actual.png"
+                    },
+                    {
+                      "name": "p-diff.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-ok/p-diff.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/a-ok/error-context.md"
+                    }
                   ]
                 }
               ]

@@ -1,23 +1,44 @@
 // Classify a Playwright run as pass, diff or error from its exit code and its JSON report.
 //
-// Playwright exits 1 for every kind of failure, and its JSON report names no matcher: the
-// first line of an error's message is the only thing that says a screenshot comparison
-// failed. So diff is given only on positive identification. Anything the classifier does
-// not recognize — a new message wording after an upgrade included — is error, because a
-// false diff lets the approval label pass a failure that is not visual, while a false error
-// only leaves the job red.
+// Playwright exits 1 for every kind of failure, and its JSON report names no matcher: only
+// the text of an error's message says a screenshot comparison failed, and even its first
+// line is shared with a toHaveScreenshot that timed out — the element never appeared, or the
+// page never held still long enough to capture. So diff is given only on positive
+// identification: every failed attempt left an actual image, and every error states a
+// comparison outcome — pixels or size that differ, or a missing .png baseline — with no
+// timeout anywhere in it. Anything the classifier does not recognize, a new message wording
+// after an upgrade included, is error, because a false diff lets the approval label pass a
+// failure that is not visual, while a false error only leaves the job red.
 
 const ANSI = /\x1b\[[0-9;]*m/g;
 
-const SCREENSHOT_ERRORS = [
-  /^Error: expect\((page|locator)\)\.toHaveScreenshot\(expected\) failed$/,
-  /^Error: A snapshot doesn't exist at .+\.png, writing actual\.$/,
+const COMPARISON_FAILED = /^Error: expect\((page|locator)\)\.toHaveScreenshot\(expected\) failed$/;
+const NO_BASELINE = /^Error: A snapshot doesn't exist at .+\.png, writing actual\.$/;
+const COMPARISON_OUTCOMES = [
+  /^\s*\d+ pixels \(ratio [\d.]+ of all image pixels\) are different\.$/,
+  /^\s*Expected an image \d+px by \d+px, received \d+px by \d+px\.\s*$/,
 ];
+const TIMEOUT = /Timeout \d+ms exceeded|Test timeout/;
 
-const isScreenshotError = error => {
-  const firstLine = String(error?.message ?? '').replace(ANSI, '').split('\n')[0];
-  return SCREENSHOT_ERRORS.some(pattern => pattern.test(firstLine));
+// The call log after the header repeats every attempt's outcome, including those of a
+// screenshot that then timed out, so the outcome is read from the header alone.
+const isScreenshotChange = error => {
+  const message = String(error?.message ?? '').replace(ANSI, '');
+  if (TIMEOUT.test(message)) {
+    return false;
+  }
+  const [firstLine, ...header] = message.split('\nCall log:')[0].split('\n');
+  if (NO_BASELINE.test(firstLine)) {
+    return true;
+  }
+  return (
+    COMPARISON_FAILED.test(firstLine) &&
+    header.some(line => COMPARISON_OUTCOMES.some(pattern => pattern.test(line)))
+  );
 };
+
+const leftActualImage = ({ attachments = [] }) =>
+  attachments.some(({ name, path }) => [name, path].some(value => value?.endsWith('-actual.png')));
 
 const unexpectedTests = suite => [
   ...(suite.specs ?? []).flatMap(spec => spec.tests ?? []).filter(test => test.status === 'unexpected'),
@@ -27,7 +48,11 @@ const unexpectedTests = suite => [
 const failedOnScreenshotsOnly = ({ results = [] }) =>
   results.length > 0 &&
   results.every(
-    result => result.status === 'failed' && result.errors?.length > 0 && result.errors.every(isScreenshotError)
+    result =>
+      result.status === 'failed' &&
+      leftActualImage(result) &&
+      result.errors?.length > 0 &&
+      result.errors.every(isScreenshotChange)
   );
 
 export function classify(exitCode, report) {

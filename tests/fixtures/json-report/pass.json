@@ -13,7 +13,8 @@
                 {
                   "retry": 0,
                   "status": "passed",
-                  "errors": []
+                  "errors": [],
+                  "attachments": []
                 }
               ]
             }
@@ -29,7 +30,8 @@
                 {
                   "retry": 0,
                   "status": "passed",
-                  "errors": []
+                  "errors": [],
+                  "attachments": []
                 }
               ]
             }

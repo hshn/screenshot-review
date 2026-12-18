@@ -17,6 +17,28 @@
                     {
                       "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h1')\n  16301 pixels (ratio 0.95 of all image pixels) are different.\n\n  Snapshot: h.png\n\nCall log:\n\u001b[2m  - Expect \"toHaveScreenshot(h.png)\" locator('h1') with timeout 5000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1>hello</h1>\u001b[22m\n\u001b[2m  - taking element screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n\u001b[2m  - 16301 pixels (ratio 0.95 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 100ms before taking screenshot\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1>hello</h1>\u001b[22m\n\u001b[2m  - taking element screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n\u001b[2m  - captured a stable screenshot\u001b[22m\n\u001b[2m  - 16301 pixels (ratio 0.95 of all image pixels) are different.\u001b[22m\n\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | const c = () => `<body style=\"background:${process.env.V==='b'?'red':'white'}\"><h1>hello</h1></body>`;\n> 3 | test('loc', async ({page}) => { await page.setContent(c()); await expect(page.locator('h1')).toHaveScreenshot('h.png'); });\n    |                                                                                              ^\n  4 |\n    at /work/a.spec.ts:3:94"
                     }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "h-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/base/h.png"
+                    },
+                    {
+                      "name": "h-actual.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-loc/h-actual.png"
+                    },
+                    {
+                      "name": "h-diff.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-loc/h-diff.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/a-loc/error-context.md"
+                    }
                   ]
                 }
               ]

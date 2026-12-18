@@ -1,0 +1,49 @@
+{
+  "suites": [
+    {
+      "title": "a.spec.mjs",
+      "specs": [
+        {
+          "title": "gone",
+          "tests": [
+            {
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "retry": 0,
+                  "status": "failed",
+                  "errors": [
+                    {
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#target')\nTimeout: 2000ms\n  Timeout 2000ms exceeded.\n\n  Snapshot: gone.png\n\nCall log:\n\u001b[2m  - Expect \"toHaveScreenshot(gone.png)\" locator('#target') with timeout 2000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - waiting for locator('#target')\u001b[22m\n\u001b[2m  - Timeout 2000ms exceeded.\u001b[22m\n\n\n  3 | test('gone', async ({ page }) => {\n  4 |   await page.setContent(html({ target: base }));\n> 5 |   await expect(page.locator('#target')).toHaveScreenshot('gone.png', { timeout: 2000 });\n    |                                         ^\n  6 | });\n  7 |\n    at /work/cases/a/a.spec.mjs:5:41"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "gone-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/baselines/a/gone.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/a/a-gone/error-context.md"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

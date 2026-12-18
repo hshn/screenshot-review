@@ -142,6 +142,9 @@ otherwise:
 
 - Only `toHaveScreenshot` failures and screenshots with no `.png` baseline count. A test
   that fails one of those and anything else in the same run is `error`.
+- A screenshot that times out — its element never appears, or the page never holds still
+  long enough to capture — is `error`, though Playwright reports it as a failed
+  `toHaveScreenshot` too.
 - `toMatchSnapshot` failures are `error`, even on images. Compare screenshots with
   `toHaveScreenshot`.
 - A missing or unreadable report is `error`, and `run` says so on stderr, naming the path

@@ -17,6 +17,28 @@
                     {
                       "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\n  152733 pixels (ratio 1.00 of all image pixels) are different.\n\n  Snapshot: p.png\n\nCall log:\n\u001b[2m  - Expect \"toHaveScreenshot(p.png)\" with timeout 5000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 152733 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 100ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - captured a stable screenshot\u001b[22m\n\u001b[2m  - 152733 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | const c = () => `<body style=\"background:${process.env.V==='b'?'red':'white'}\"><h1>hello</h1></body>`;\n> 3 | test('ok', async ({page}) => { await page.setContent(c()); await expect(page).toHaveScreenshot('p.png'); });\n    |                                                                               ^\n  4 | test('plain', async () => { expect(1).toBe(1); });\n  5 |\n    at /work/a.spec.ts:3:79"
                     }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "p-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/base/p.png"
+                    },
+                    {
+                      "name": "p-actual.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-ok/p-actual.png"
+                    },
+                    {
+                      "name": "p-diff.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-ok/p-diff.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/a-ok/error-context.md"
+                    }
                   ]
                 },
                 {
@@ -25,6 +47,28 @@
                   "errors": [
                     {
                       "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\n  152733 pixels (ratio 1.00 of all image pixels) are different.\n\n  Snapshot: p.png\n\nCall log:\n\u001b[2m  - Expect \"toHaveScreenshot(p.png)\" with timeout 5000ms\u001b[22m\n\u001b[2m    - verifying given screenshot expectation\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - 152733 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\u001b[2m  - waiting 100ms before taking screenshot\u001b[22m\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - captured a stable screenshot\u001b[22m\n\u001b[2m  - 152733 pixels (ratio 1.00 of all image pixels) are different.\u001b[22m\n\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | const c = () => `<body style=\"background:${process.env.V==='b'?'red':'white'}\"><h1>hello</h1></body>`;\n> 3 | test('ok', async ({page}) => { await page.setContent(c()); await expect(page).toHaveScreenshot('p.png'); });\n    |                                                                               ^\n  4 | test('plain', async () => { expect(1).toBe(1); });\n  5 |\n    at /work/a.spec.ts:3:79"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "p-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/base/p.png"
+                    },
+                    {
+                      "name": "p-actual.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-ok-retry1/p-actual.png"
+                    },
+                    {
+                      "name": "p-diff.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-ok-retry1/p-diff.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/a-ok-retry1/error-context.md"
                     }
                   ]
                 }
@@ -42,7 +86,8 @@
                 {
                   "retry": 0,
                   "status": "passed",
-                  "errors": []
+                  "errors": [],
+                  "attachments": []
                 }
               ]
             }

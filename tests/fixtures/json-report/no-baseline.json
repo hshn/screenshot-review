@@ -17,6 +17,23 @@
                     {
                       "message": "Error: A snapshot doesn't exist at /work/base/p.png, writing actual.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 | const c = () => `<body style=\"background:${process.env.V==='b'?'red':'white'}\"><h1>hello</h1></body>`;\n> 3 | test('ok', async ({page}) => { await page.setContent(c()); await expect(page).toHaveScreenshot('p.png'); });\n    |                                                            ^\n  4 | test('plain', async () => { expect(1).toBe(1); });\n  5 |\n    at /work/a.spec.ts:3:60"
                     }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "p-expected.png",
+                      "contentType": "image/png",
+                      "path": "/work/base/p.png"
+                    },
+                    {
+                      "name": "p-actual.png",
+                      "contentType": "image/png",
+                      "path": "/work/test-results/a-ok/p-actual.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/work/test-results/a-ok/error-context.md"
+                    }
                   ]
                 }
               ]
@@ -33,7 +50,8 @@
                 {
                   "retry": 0,
                   "status": "passed",
-                  "errors": []
+                  "errors": [],
+                  "attachments": []
                 }
               ]
             }
