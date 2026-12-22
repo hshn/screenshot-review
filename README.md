@@ -71,25 +71,25 @@ jobs:
 
       - name: Pull baseline
         id: baseline
-        uses: hshn/screenshot-review/baseline-pull@v0.3.0
+        uses: hshn/screenshot-review/baseline-pull@v0.3.1
 
       - name: Run screenshot tests
         id: screenshot
-        uses: hshn/screenshot-review/run@v0.3.0
+        uses: hshn/screenshot-review/run@v0.3.1
         with:
           command: npx playwright test
           report: test-results/screenshot-review.json
 
       - name: Report diffs
         if: steps.screenshot.outputs.result == 'diff'
-        uses: hshn/screenshot-review/diff-report@v0.3.0
+        uses: hshn/screenshot-review/diff-report@v0.3.1
         with:
           pr-number: ${{ github.event.pull_request.number }}
           github-token: ${{ github.token }}
 
       - name: Write status
         if: always()
-        uses: hshn/screenshot-review/review-status@v0.3.0
+        uses: hshn/screenshot-review/review-status@v0.3.1
         with:
           sha: ${{ github.event.pull_request.head.sha }}
           state: ${{ steps.screenshot.outputs.result == 'pass' && 'success' || steps.screenshot.outputs.result == 'diff' && 'failure' || 'error' }}
@@ -181,7 +181,7 @@ on:
 
 jobs:
   approval:
-    uses: hshn/screenshot-review/.github/workflows/approval.yml@v0.3.0
+    uses: hshn/screenshot-review/.github/workflows/approval.yml@v0.3.1
     permissions:
       contents: read
       statuses: write
