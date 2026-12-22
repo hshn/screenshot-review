@@ -42,7 +42,7 @@ describe('classify', () => {
     assert.equal(classify(0, undefined), 'pass');
   });
 
-  for (const name of ['mismatch', 'no-baseline', 'size-mismatch', 'locator', 'retries']) {
+  for (const name of ['mismatch', 'no-baseline', 'size-mismatch', 'size-and-pixel-mismatch', 'locator', 'retries']) {
     it(`is diff when every failure is a screenshot change (${name})`, () => {
       assert.equal(classify(1, fixture(name)), 'diff');
     });
@@ -63,6 +63,7 @@ describe('classify', () => {
     ['locator-missing', 'the element never appears'],
     ['locator-missing-no-baseline', 'the element never appears and there is no baseline'],
     ['unstable', 'the page never holds still'],
+    ['unstable-size', 'the page never settles on a size'],
     ['unstable-no-baseline', 'the page never holds still and there is no baseline'],
   ]) {
     it(`is error when a screenshot times out because ${what}`, () => {
@@ -72,7 +73,7 @@ describe('classify', () => {
 
   // The same reports with every "Timeout Nms exceeded" line removed, as a later Playwright
   // might word it: what is left still states no comparison outcome in its header.
-  for (const name of ['locator-missing', 'unstable']) {
+  for (const name of ['locator-missing', 'unstable', 'unstable-size']) {
     it(`is error for ${name} even when the timeout is not worded as today`, () => {
       const report = parsed(name);
       const error = report.suites[0].specs[0].tests[0].results[0].errors[0];

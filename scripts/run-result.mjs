@@ -18,7 +18,8 @@ const NO_BASELINE = /^Error: A snapshot doesn't exist at .+\.png, writing actual
 // including those of a screenshot that never held still, and must not count as one.
 const COMPARISON_OUTCOMES = [
   /^\s*\d+ pixels \(ratio [\d.]+ of all image pixels\) are different\.$/,
-  /^\s*Expected an image \d+px by \d+px, received \d+px by \d+px\.\s*$/,
+  // The pixel count follows on the same line when the pixels differ too.
+  /^\s*Expected an image \d+px by \d+px, received \d+px by \d+px\.(?: \d+ pixels \(ratio [\d.]+ of all image pixels\) are different\.)?\s*$/,
 ];
 const TIMEOUT = /Timeout \d+ms exceeded|Test timeout/;
 
