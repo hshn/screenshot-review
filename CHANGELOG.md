@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/hshn/screenshot-review/compare/v0.3.0...v0.3.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* report a size change that also changes pixels as a diff ([#30](https://github.com/hshn/screenshot-review/issues/30)) ([1b02707](https://github.com/hshn/screenshot-review/commit/1b02707a94ecfecc8f1017ea69d5f63ed112e375))
+
 ## [0.3.0](https://github.com/hshn/screenshot-review/compare/v0.2.2...v0.3.0) (2026-12-18)
 
 
